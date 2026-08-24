@@ -90,12 +90,5 @@ def index():
 
 if __name__ == "__main__":
     port = int(os.environ.get('PORT', 5000))
-    
-    # Yahan direct Render ka URL hardcode kar diya hai taaki webhook miss na ho
-    RENDER_URL = "https://jo-yewk.onrender.com"
-    bot.remove_webhook()
-    bot.set_webhook(url=f"{RENDER_URL}/{TOKEN}")
-    logger.info(f"Webhook forcibly set to: {RENDER_URL}/{TOKEN}")
-    
     app.run(host="0.0.0.0", port=port)
     
